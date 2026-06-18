@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Farewell Memories - MCA 2024-2026 | Guru Nanak University</title>
+    <meta name="description" content="Farewell Memories for MCA 2024-2026 Seniors from Guru Nanak University, made with ❤️ by MCA 2025-2027 Juniors">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Floating Memory Bubbles -->
+    <div class="floating-bubbles" id="floatingBubbles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">❤️ MCA Farewell</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#timeline" class="nav-link">Timeline</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#videos" class="nav-link">Videos</a></li>
+                <li><a href="#memories" class="nav-link">Memories</a></li>
+                <li><a href="#guestbook" class="nav-link">Guest Book</a></li>
+                <li><a href="#thankyou" class="nav-link">Thank You</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="starry-background" id="starryBackground"></div>
+        <div class="floating-hearts" id="floatingHearts"></div>
+        <div class="glowing-particles" id="glowingParticles"></div>
+        <div class="shooting-stars" id="shootingStars"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="university">Guru Nanak University</span>
+                <span class="farewell">Farewell Memories</span>
+                <span class="batch">MCA 2024-2026</span>
+            </h1>
+            <p class="hero-subtitle typing-effect" id="typingEffect">Made with ❤️ by MCA 2025-2027 Juniors</p>
+            <div class="scroll-indicator" id="scrollIndicator">
+                <span>Scroll Down</span>
+                <div class="scroll-arrow">↓</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Counter Section -->
+    <section class="counter-section">
+        <div class="counter-container">
+            <div class="counter-card glass-card">
+                <div class="counter-number" data-target="1500">0</div>
+                <div class="counter-label">Photos</div>
+            </div>
+            <div class="counter-card glass-card">
+                <div class="counter-number" data-target="200">0</div>
+                <div class="counter-label">Videos</div>
+            </div>
+            <div class="counter-card glass-card">
+                <div class="counter-number" data-target="1000">0</div>
+                <div class="counter-label">Laughs</div>
+            </div>
+            <div class="counter-card glass-card">
+                <div class="counter-number">∞</div>
+                <div class="counter-label">Memories ❤️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Carousel -->
+    <section class="quote-section">
+        <div class="quote-carousel" id="quoteCarousel">
+            <div class="quote-item active">
+                <p class="quote-text">"Every ending is a new beginning."</p>
+            </div>
+            <div class="quote-item">
+                <p class="quote-text">"Distance may separate us, but memories never fade."</p>
+            </div>
+            <div class="quote-item">
+                <p class="quote-text">"Friends may part, memories remain forever."</p>
+            </div>
+            <div class="quote-item">
+                <p class="quote-text">"The future belongs to those who believe in the beauty of their dreams."</p>
+            </div>
+            <div class="quote-item">
+                <p class="quote-text">"Goodbyes are not forever, are not the end. It simply means I'll miss you until we meet again."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <h2 class="section-title">Our Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content glass-card">
+                    <div class="timeline-year">2024</div>
+                    <h3>Joined MCA</h3>
+                    <p>The beginning of an incredible journey. New faces, new dreams, new friendships that would last a lifetime.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content glass-card">
+                    <div class="timeline-year">2025</div>
+                    <h3>Memories and Events</h3>
+                    <p>Cultural fests, tech fests, late-night study sessions, countless moments of joy and learning together.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content glass-card">
+                    <div class="timeline-year">2026</div>
+                    <h3>Farewell</h3>
+                    <p>The time has come to say goodbye, but the memories we've created will stay in our hearts forever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title">Photo Gallery</h2>
+        <div class="slideshow-container">
+            <div class="slideshow-wrapper" id="slideshowWrapper">
+                <!-- Images will be loaded from assets/images folder -->
+                <div class="slide">
+                    <img src="assets/images/photo1.jpg" alt="Memory 1" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+1'">
+                </div>
+                <div class="slide">
+                    <img src="assets/images/photo2.jpg" alt="Memory 2" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+2'">
+                </div>
+                <div class="slide">
+                    <img src="assets/images/photo3.jpg" alt="Memory 3" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+3'">
+                </div>
+                <div class="slide">
+                    <img src="assets/images/photo4.jpg" alt="Memory 4" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+4'">
+                </div>
+                <div class="slide">
+                    <img src="assets/images/photo5.jpg" alt="Memory 5" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+5'">
+                </div>
+            </div>
+            <button class="slideshow-btn prev-btn" id="prevBtn">❮</button>
+            <button class="slideshow-btn next-btn" id="nextBtn">❯</button>
+            <div class="slideshow-dots" id="slideshowDots"></div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="videos-section" id="videos">
+        <h2 class="section-title">Video Memories</h2>
+        <div class="videos-grid">
+            <div class="video-card glass-card">
+                <video controls poster="https://via.placeholder.com/400x300/1a1a2e/16213e?text=Video+1">
+                    <source src="assets/videos/video1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-info">
+                    <h3>Farewell Moments</h3>
+                    <p>Cherished memories captured on camera</p>
+                </div>
+            </div>
+            <div class="video-card glass-card">
+                <video controls poster="https://via.placeholder.com/400x300/1a1a2e/16213e?text=Video+2">
+                    <source src="assets/videos/video2.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-info">
+                    <h3>Class Memories</h3>
+                    <p>Together we laughed, learned, and grew</p>
+                </div>
+            </div>
+            <div class="video-card glass-card">
+                <video controls poster="https://via.placeholder.com/400x300/1a1a2e/16213e?text=Video+3">
+                    <source src="assets/videos/video3.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-info">
+                    <h3>Event Highlights</h3>
+                    <p>The best moments from our events</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Cards Section -->
+    <section class="memories-section" id="memories">
+        <h2 class="section-title">Memory Collection</h2>
+        <div class="memories-grid">
+            <div class="memory-card glass-card">
+                <div class="memory-icon">📸</div>
+                <h3>Memories With TEACHERS</h3>
+                <p>Captured moments frozen in time</p>
+                <a href="https://drive.google.com/drive/folders/1fpzzQwyObTQyHhffcPNQOuF5gdXpeHir?usp=sharing" target="_blank" class="memory-link">View Photos →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">🎥</div>
+                <h3>Festive Memories</h3>
+                <p>Moving memories that tell our story</p>
+                <a href="https://drive.google.com/drive/folders/1hKiw-VHe9OBxZ9flfleMkeaBtjQtQbWD?usp=sharing" target="_blank" class="memory-link">Watch Videos →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">😂</div>
+                <h3>Funny Moments</h3>
+                <p>Laughter that echoes forever</p>
+                <a href="https://drive.google.com/drive/folders/15CWlsBpeoABGRVaGPMvix3AomaYX0aUU?usp=sharing" target="_blank" class="memory-link">Relive Fun →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">🎤</div>
+                <h3>Voice Messages</h3>
+                <p>Words from the heart</p>
+                <a href="https://drive.google.com/drive/folders/1ZGj34TbZDvtwbdnl8xr_seUAciQCYEic?usp=sharing" target="_blank" class="memory-link">Listen Now →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">💌</div>
+                <h3>Wishes</h3>
+                <p>Heartfelt messages for you</p>
+                <a href="https://drive.google.com/drive/folders/1Uw472WDgK5732ViSbORZkjjti53VEfAZ?usp=sharing" target="_blank" class="memory-link">Read Wishes →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">😊</div>
+                <h3>Captured Smiles</h3>
+                <p>Every smile tells a story</p>
+                <a href="https://drive.google.com/drive/folders/1bgE-mNA0fCn7SbAFCTjY7ivANT8oxWnJ?usp=drive_link" target="_blank" class="memory-link">View Smiles →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">🎬</div>
+                <h3>Moments in Motion</h3>
+                <p>Memories that come alive</p>
+                <a href="https://drive.google.com/drive/folders/1JzWbDUoIzaULeLFpSuHjmwumYu1ovoJB?usp=sharing" target="_blank" class="memory-link">Watch Motion →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">📚</div>
+                <h3>Classroom Chronicles</h3>
+                <p>Where our journey began</p>
+                <a href="https://drive.google.com/drive/folders/1EcKeh-i22lq9fgY9zIciU2C6f6RlauAo?usp=sharing" target="_blank" class="memory-link">Explore Class →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">🤝</div>
+                <h3>Echoes of Friendship</h3>
+                <p>Bonds that never break</p>
+                <a href="https://drive.google.com/drive/folders/1XWiOq9hr6MNC2KvyTCYV_7TSCwmE4N7o?usp=sharing" target="_blank" class="memory-link">Feel Friendship →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">💝</div>
+                <h3>Heartfelt Wishes</h3>
+                <p>Warm wishes from the heart</p>
+                <a href="https://drive.google.com/drive/folders/1YMKAqtpGJoMstRkRkAJLnDEafAxqMOdT?usp=sharing" target="_blank" class="memory-link">Read Wishes →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">🎭</div>
+                <h3>Laughter Chronicles</h3>
+                <p>Stories of endless joy</p>
+                <a href="https://drive.google.com/drive/folders/1AyhxsTjeS3j9CZUuxCX_wYZQkXDfySjc?usp=sharing" target="_blank" class="memory-link">Enjoy Laughter →</a>
+            </div>
+            <div class="memory-card glass-card">
+                <div class="memory-icon">💕</div>
+                <h3>Together Forever</h3>
+                <p>United in heart and soul</p>
+                <a href="https://drive.google.com/drive/folders/1ktSIh8b2X_fDRD2IUmwjpqwyGv6o9DXu?usp=sharing" target="_blank" class="memory-link">Stay Connected →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secret Message Section -->
+    <section class="secret-section">
+        <button class="secret-btn" id="secretBtn">
+            <span class="btn-text">Click to Reveal ❤️</span>
+        </button>
+        <div class="secret-message" id="secretMessage">
+            <div class="secret-content">
+                <p>Thank you for guiding us.</p>
+                <p>We'll miss you forever.</p>
+                <p>Distance may separate us,</p>
+                <p>but memories never fade.</p>
+                <div class="heart-animation">❤️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Random Memory Generator -->
+    <section class="random-memory-section">
+        <h2 class="section-title">✨ Surprise Me ✨</h2>
+        <button class="surprise-btn" id="surpriseBtn">
+            <span class="btn-text">✨ Surprise Me ✨</span>
+        </button>
+        <div class="random-memory" id="randomMemory">
+            <div class="random-image">
+                <img src="https://via.placeholder.com/400x300/1a1a2e/16213e?text=Surprise!" alt="Random Memory" id="randomImg">
+            </div>
+            <p class="random-quote" id="randomQuote">Click the button for a surprise memory!</p>
+        </div>
+    </section>
+
+    <!-- Guest Book Section -->
+    <section class="guestbook-section" id="guestbook">
+        <h2 class="section-title">Guest Book</h2>
+        <p class="guestbook-subtitle">Leave your heartfelt message for our seniors</p>
+        <a href="https://docs.google.com/forms/" target="_blank" class="guestbook-btn">
+            <span>Leave a Message ❤️</span>
+        </a>
+    </section>
+
+    <!-- Thank You Section -->
+    <section class="thankyou-section" id="thankyou">
+        <div class="thankyou-content">
+            <h2 class="thankyou-title">❤️ THANK YOU MCA 2024-2026 ❤️</h2>
+            <p class="thankyou-message">Distance may separate us,</p>
+            <p class="thankyou-message">but memories never fade.</p>
+            <div class="thankyou-signature">
+                <p>Made with Love by MCA 2025-2027 ❤️</p>
+            </div>
+        </div>
+        <div class="confetti" id="confetti"></div>
+    </section>
+
+    <!-- Background Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+            <span class="music-icon">🎵</span>
+        </button>
+        <div class="music-controls">
+            <audio id="bgMusic" loop>
+                <source src="C:\Users\maddili ramana\Downloads\happy_days_telugu.mp3" type="audio/mpeg">
+            </audio>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        ↑
+    </button>
+
+    <!-- Photo Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose">×</button>
+            <img src="" alt="Lightbox Image" id="lightboxImg">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with ❤️ by MCA 2025-2027 Juniors</p>
+        <p class="footer-subtitle">Guru Nanak University</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
