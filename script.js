@@ -615,17 +615,90 @@ function handleWelcomeButtonClick() {
     }, 3000);
 }
 
+function useSpeechSynthesis() {
+    if ('speechSynthesis' in window) {
+        // Cancel any ongoing speech first
+        speechSynthesis.cancel();
+        
+        const welcomeMessage = "Happy Farewell Day dear seniors. Thank you for guiding us and supporting us. We will miss you forever. Made with love by MCA 2025-2027 juniors. Distance may separate us, but memories never fade.";
+        
+        const utterance = new SpeechSynthesisUtterance(welcomeMessage);
+        
+        // Try to get a sweet Indian lady voice
+        const voices = speechSynthesis.getVoices();
+        const preferredVoice = voices.find(voice => 
+            voice.name.includes('Indian') || 
+            voice.name.includes('India') ||
+            voice.name.includes('Hindi') ||
+            voice.lang.includes('en-IN') ||
+            voice.lang.includes('hi-IN') ||
+            voice.name.includes('Female') && voice.lang.includes('en') ||
+            voice.name.includes('Samantha') ||
+            voice.name.includes('Google')
+        );
+        
+        if (preferredVoice) {
+            utterance.voice = preferredVoice;
+        }
+        
+        utterance.rate = 0.9;
+        utterance.pitch = 1.1;
+        utterance.volume = 1.0;
+        
+        utterance.onstart = () => {
+            console.log('Speech synthesis started');
+        };
+        
+        utterance.onend = () => {
+            console.log('Speech synthesis ended');
+        };
+        
+        utterance.onerror = (e) => {
+            console.log('Speech synthesis error:', e);
+        };
+        
+        // Wait for voices to load
+        if (speechSynthesis.getVoices().length === 0) {
+            speechSynthesis.onvoiceschanged = () => {
+                const voices = speechSynthesis.getVoices();
+                const preferredVoice = voices.find(voice => 
+                    voice.name.includes('Indian') || 
+                    voice.name.includes('India') ||
+                    voice.name.includes('Hindi') ||
+                    voice.lang.includes('en-IN') ||
+                    voice.lang.includes('hi-IN') ||
+                    voice.name.includes('Female') && voice.lang.includes('en') ||
+                    voice.name.includes('Samantha') ||
+                    voice.name.includes('Google')
+                );
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+                speechSynthesis.speak(utterance);
+            };
+        } else {
+            speechSynthesis.speak(utterance);
+        }
+    } else {
+        console.log('Speech synthesis not supported');
+    }
+}
+
 function playWelcomeAudio() {
     const welcomeAudio = new Audio('assets/music/welcome.mp3');
     
     welcomeAudio.addEventListener('canplaythrough', () => {
         welcomeAudio.play().catch(e => {
             console.log('Audio play failed:', e);
+            // Fallback to SpeechSynthesis if audio fails
+            useSpeechSynthesis();
         });
     });
     
     welcomeAudio.addEventListener('error', () => {
         console.log('Audio file not found');
+        // Fallback to SpeechSynthesis if audio not found
+        useSpeechSynthesis();
     });
     
     welcomeAudio.addEventListener('ended', () => {
@@ -638,7 +711,9 @@ function playWelcomeAudio() {
     // Set a timeout to check if audio loaded
     setTimeout(() => {
         if (welcomeAudio.readyState < 3) {
-            console.log('Audio file not ready');
+            console.log('Audio file not ready, using SpeechSynthesis');
+            // Fallback to SpeechSynthesis if audio doesn't load
+            useSpeechSynthesis();
         }
     }, 2000);
 }
@@ -648,6 +723,8 @@ function handleReplayButtonClick() {
     const welcomeAudio = new Audio('assets/music/welcome.mp3');
     welcomeAudio.play().catch(e => {
         console.log('Audio replay failed:', e);
+        // Fallback to SpeechSynthesis if audio fails
+        useSpeechSynthesis();
     });
 }
 
