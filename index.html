@@ -8,6 +8,30 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Welcome Overlay -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-background" id="welcomeBackground"></div>
+        <div class="welcome-hearts" id="welcomeHearts"></div>
+        <div class="welcome-stars" id="welcomeStars"></div>
+        <div class="welcome-content">
+            <h1 class="welcome-title">Welcome Dear Seniors ❤️</h1>
+            <p class="welcome-university">Guru Nanak University</p>
+            <p class="welcome-farewell">Farewell Memories - MCA 2024-2026</p>
+            <p class="welcome-makers">Made with Love by MCA 2025-2027 Juniors</p>
+            <button class="welcome-btn" id="welcomeBtn">
+                <span class="btn-text">Enter Memories ❤️</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Replay Welcome Message Button -->
+    <div class="replay-welcome" id="replayWelcome">
+        <button class="replay-btn" id="replayBtn" aria-label="Replay Welcome Message">
+            <span class="replay-icon">🔊</span>
+            <span class="replay-text">Replay Welcome Message</span>
+        </button>
+    </div>
+
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -137,19 +161,19 @@
             <div class="slideshow-wrapper" id="slideshowWrapper">
                 <!-- Images will be loaded from assets/images folder -->
                 <div class="slide">
-                    <img src="assets/images/photo1.jpg" alt="Memory 1" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+1'">
+                    <img src="C:\Users\maddili ramana\Downloads\slide image 1.jpeg" alt="Memory 1" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+1'">
                 </div>
                 <div class="slide">
-                    <img src="assets/images/photo2.jpg" alt="Memory 2" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+2'">
+                    <img src="c:\Users\maddili ramana\Downloads\slide 2.jpeg" alt="Memory 2" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+2'">
                 </div>
                 <div class="slide">
-                    <img src="assets/images/photo3.jpg" alt="Memory 3" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+3'">
+                    <img src="c:\Users\maddili ramana\OneDrive\画像\slide3.png" alt="Memory 3" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+3'">
                 </div>
                 <div class="slide">
-                    <img src="assets/images/photo4.jpg" alt="Memory 4" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+4'">
+                    <img src="c:\Users\maddili ramana\OneDrive\画像\slide4.png" alt="Memory 4" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+4'">
                 </div>
                 <div class="slide">
-                    <img src="assets/images/photo5.jpg" alt="Memory 5" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+5'">
+                    <img src="c:\Users\maddili ramana\OneDrive\画像\slide5.png" alt="Memory 5" onerror="this.src='https://via.placeholder.com/800x600/1a1a2e/16213e?text=Photo+5'">
                 </div>
             </div>
             <button class="slideshow-btn prev-btn" id="prevBtn">❮</button>
@@ -164,31 +188,31 @@
         <div class="videos-grid">
             <div class="video-card glass-card">
                 <video controls poster="https://via.placeholder.com/400x300/1a1a2e/16213e?text=Video+1">
-                    <source src="assets/videos/video1.mp4" type="video/mp4">
+                    <source src="C:\Users\maddili ramana\Downloads\VIDEO3WEBSITE (2).mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
                 <div class="video-info">
-                    <h3>Farewell Moments</h3>
+                    <h3>LAST CLASS MEMORIES</h3>
                     <p>Cherished memories captured on camera</p>
                 </div>
             </div>
             <div class="video-card glass-card">
                 <video controls poster="https://via.placeholder.com/400x300/1a1a2e/16213e?text=Video+2">
-                    <source src="assets/videos/video2.mp4" type="video/mp4">
+                    <source src="C:\Users\maddili ramana\Downloads\video2inwebsite.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
                 <div class="video-info">
-                    <h3>Class Memories</h3>
+                    <h3>CVR College Memories</h3>
                     <p>Together we laughed, learned, and grew</p>
                 </div>
             </div>
             <div class="video-card glass-card">
                 <video controls poster="https://via.placeholder.com/400x300/1a1a2e/16213e?text=Video+3">
-                    <source src="assets/videos/video3.mp4" type="video/mp4">
+                    <source src="C:\Users\maddili ramana\Downloads\video3website.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
                 <div class="video-info">
-                    <h3>Event Highlights</h3>
+                    <h3>Assignments Sandhadi</h3>
                     <p>The best moments from our events</p>
                 </div>
             </div>
@@ -297,18 +321,21 @@
             <span class="btn-text">✨ Surprise Me ✨</span>
         </button>
         <div class="random-memory" id="randomMemory">
-            <div class="random-image">
-                <img src="https://via.placeholder.com/400x300/1a1a2e/16213e?text=Surprise!" alt="Random Memory" id="randomImg">
+            <div class="random-video">
+                <video id="randomVideo" controls muted playsinline>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
-            <p class="random-quote" id="randomQuote">Click the button for a surprise memory!</p>
+            <p class="random-quote" id="randomQuote">Click the button for a surprise video!</p>
         </div>
     </section>
 
     <!-- Guest Book Section -->
     <section class="guestbook-section" id="guestbook">
         <h2 class="section-title">Guest Book</h2>
-        <p class="guestbook-subtitle">Leave your heartfelt message for our seniors</p>
-        <a href="https://docs.google.com/forms/" target="_blank" class="guestbook-btn">
+        <p class="guestbook-subtitle">Leave your heartfelt message ,,,,</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd9HmPr0PPyx2Q624nNVNy3wbayQPIBWLnKpIivzaS1xdeqLg/viewform?usp=dialog" target="_blank" class="guestbook-btn">
             <span>Leave a Message ❤️</span>
         </a>
     </section>
@@ -330,6 +357,8 @@
     <div class="music-player" id="musicPlayer">
         <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
             <span class="music-icon">🎵</span>
+            <span class="music-arrow">←</span>
+            <span class="music-hint">click here</span>
         </button>
         <div class="music-controls">
             <audio id="bgMusic" loop>
@@ -352,12 +381,40 @@
         </div>
     </div>
 
+    <!-- Wall of Legends Section -->
+    <section class="wall-of-legends-section" id="wallOfLegends">
+        <div class="wall-title-container">
+            <h2 class="wall-title">❤️ WALL OF LEGENDS ❤️</h2>
+            <p class="wall-subtitle">Forever MCA 2024-2026</p>
+            <p class="wall-quote">"Names may fade from attendance sheets, but memories stay forever."</p>
+        </div>
+        
+        <div class="wall-search-container">
+            <input type="text" class="wall-search" id="wallSearch" placeholder="🔍 Find Your Name">
+            <div class="search-welcome" id="searchWelcome"></div>
+        </div>
+        
+        <div class="wall-columns">
+            <div class="wall-column wall-left" id="wallLeft">
+                <div class="wall-content" id="wallContentLeft"></div>
+            </div>
+            <div class="wall-column wall-right" id="wallRight">
+                <div class="wall-content" id="wallContentRight"></div>
+            </div>
+        </div>
+        
+        <div class="wall-mobile-ticker" id="wallMobileTicker">
+            <div class="ticker-content" id="tickerContent"></div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <p>Made with ❤️ by MCA 2025-2027 Juniors</p>
         <p class="footer-subtitle">Guru Nanak University</p>
     </footer>
 
+    <script src="seniors.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

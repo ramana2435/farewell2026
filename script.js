@@ -22,8 +22,16 @@ const secretBtn = document.getElementById('secretBtn');
 const secretMessage = document.getElementById('secretMessage');
 const surpriseBtn = document.getElementById('surpriseBtn');
 const randomMemory = document.getElementById('randomMemory');
-const randomImg = document.getElementById('randomImg');
+const randomVideo = document.getElementById('randomVideo');
 const randomQuote = document.getElementById('randomQuote');
+
+// Welcome overlay elements
+const welcomeOverlay = document.getElementById('welcomeOverlay');
+const welcomeBtn = document.getElementById('welcomeBtn');
+const welcomeHearts = document.getElementById('welcomeHearts');
+const welcomeStars = document.getElementById('welcomeStars');
+const replayWelcome = document.getElementById('replayWelcome');
+const replayBtn = document.getElementById('replayBtn');
 
 // ===== INITIALIZE ON DOM LOAD =====
 document.addEventListener('DOMContentLoaded', () => {
@@ -44,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSecretMessage();
     initRandomMemory();
     initRippleEffect();
+    initWelcomeOverlay();
 });
 
 // ===== SCROLL PROGRESS BAR =====
@@ -454,21 +463,23 @@ const quotes = [
     "A memory is a photograph taken by the heart to make a moment last forever."
 ];
 
-const randomImages = [
-    'https://via.placeholder.com/400x300/1a1a2e/16213e?text=Memory+1',
-    'https://via.placeholder.com/400x300/1a1a2e/16213e?text=Memory+2',
-    'https://via.placeholder.com/400x300/1a1a2e/16213e?text=Memory+3',
-    'https://via.placeholder.com/400x300/1a1a2e/16213e?text=Memory+4',
-    'https://via.placeholder.com/400x300/1a1a2e/16213e?text=Memory+5'
+const randomVideos = [
+    'assets/videos/memory1.mp4',
+    'assets/videos/memory2.mp4',
+    'assets/videos/memory3.mp4',
+    'assets/videos/memory4.mp4',
+    'assets/videos/memory5.mp4'
 ];
 
 function initRandomMemory() {
     surpriseBtn.addEventListener('click', () => {
         const randomQuoteIndex = Math.floor(Math.random() * quotes.length);
-        const randomImageIndex = Math.floor(Math.random() * randomImages.length);
+        const randomVideoIndex = Math.floor(Math.random() * randomVideos.length);
         
         randomQuote.textContent = quotes[randomQuoteIndex];
-        randomImg.src = randomImages[randomImageIndex];
+        randomVideo.src = randomVideos[randomVideoIndex];
+        randomVideo.load();
+        randomVideo.play().catch(e => console.log('Video play failed:', e));
         
         randomMemory.classList.remove('visible');
         
@@ -552,6 +563,94 @@ function initRippleEffect() {
     document.head.appendChild(style);
 }
 
+// ===== WELCOME OVERLAY =====
+function initWelcomeOverlay() {
+    createWelcomeHearts();
+    createWelcomeStars();
+    
+    welcomeBtn.addEventListener('click', handleWelcomeButtonClick);
+    replayBtn.addEventListener('click', handleReplayButtonClick);
+}
+
+function createWelcomeHearts() {
+    const hearts = ['❤️', '💜', '💙', '💗', '💖'];
+    
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'welcome-heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+        welcomeHearts.appendChild(heart);
+        
+        setTimeout(() => {
+            heart.remove();
+        }, 10000);
+    }, 2000);
+}
+
+function createWelcomeStars() {
+    for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'welcome-star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.width = Math.random() * 3 + 1 + 'px';
+        star.style.height = star.style.width;
+        star.style.animationDelay = Math.random() * 3 + 's';
+        welcomeStars.appendChild(star);
+    }
+}
+
+function handleWelcomeButtonClick() {
+    // Fade out overlay
+    welcomeOverlay.classList.add('hidden');
+    
+    // Play welcome audio or use speech synthesis
+    playWelcomeAudio();
+    
+    // Show replay button after a delay
+    setTimeout(() => {
+        replayWelcome.classList.add('visible');
+    }, 3000);
+}
+
+function playWelcomeAudio() {
+    const welcomeAudio = new Audio('assets/music/welcome.mp3');
+    
+    welcomeAudio.addEventListener('canplaythrough', () => {
+        welcomeAudio.play().catch(e => {
+            console.log('Audio play failed:', e);
+        });
+    });
+    
+    welcomeAudio.addEventListener('error', () => {
+        console.log('Audio file not found');
+    });
+    
+    welcomeAudio.addEventListener('ended', () => {
+        console.log('Welcome audio ended');
+    });
+    
+    // Try to load the audio
+    welcomeAudio.load();
+    
+    // Set a timeout to check if audio loaded
+    setTimeout(() => {
+        if (welcomeAudio.readyState < 3) {
+            console.log('Audio file not ready');
+        }
+    }, 2000);
+}
+
+function handleReplayButtonClick() {
+    // Replay the welcome audio file
+    const welcomeAudio = new Audio('assets/music/welcome.mp3');
+    welcomeAudio.play().catch(e => {
+        console.log('Audio replay failed:', e);
+    });
+}
+
 // ===== SMOOTH SCROLL FOR NAVIGATION =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
@@ -565,6 +664,253 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+// ===== WALL OF LEGENDS =====
+function initWallOfLegends() {
+    if (typeof seniorNames === 'undefined' || seniorNames.length === 0) {
+        console.log('No senior names found');
+        return;
+    }
+
+    const icons = ['❤️', '⭐', '🎓', '✨', '🌸'];
+    const wallContentLeft = document.getElementById('wallContentLeft');
+    const wallContentRight = document.getElementById('wallContentRight');
+    const wallLeft = document.getElementById('wallLeft');
+    const wallRight = document.getElementById('wallRight');
+    const tickerContent = document.getElementById('tickerContent');
+    const wallSearch = document.getElementById('wallSearch');
+    const searchWelcome = document.getElementById('searchWelcome');
+
+    // Split names into two halves
+    const midIndex = Math.ceil(seniorNames.length / 2);
+    const leftNames = seniorNames.slice(0, midIndex);
+    const rightNames = seniorNames.slice(midIndex);
+
+    // Create name elements for left column
+    leftNames.forEach(name => {
+        const nameElement = createNameElement(name, icons);
+        wallContentLeft.appendChild(nameElement);
+    });
+
+    // Create name elements for right column
+    rightNames.forEach(name => {
+        const nameElement = createNameElement(name, icons);
+        wallContentRight.appendChild(nameElement);
+    });
+
+    // Create mobile ticker
+    seniorNames.forEach(name => {
+        const tickerElement = createTickerElement(name, icons);
+        tickerContent.appendChild(tickerElement);
+    });
+
+    // Pause on hover for desktop columns
+    wallLeft.addEventListener('mouseenter', () => {
+        wallContentLeft.classList.add('paused');
+    });
+    wallLeft.addEventListener('mouseleave', () => {
+        wallContentLeft.classList.remove('paused');
+    });
+
+    wallRight.addEventListener('mouseenter', () => {
+        wallContentRight.classList.add('paused');
+    });
+    wallRight.addEventListener('mouseleave', () => {
+        wallContentRight.classList.remove('paused');
+    });
+
+    // Pause on hover for mobile ticker
+    tickerContent.addEventListener('mouseenter', () => {
+        tickerContent.classList.add('paused');
+    });
+    tickerContent.addEventListener('mouseleave', () => {
+        tickerContent.classList.remove('paused');
+    });
+
+    // Search functionality
+    wallSearch.addEventListener('input', handleSearch);
+
+    // Center highlight effect
+    initCenterHighlight();
+
+    // Sparkle effect
+    initSparkleEffect();
+}
+
+function createNameElement(name, icons) {
+    const nameDiv = document.createElement('div');
+    nameDiv.className = 'wall-name';
+    nameDiv.dataset.name = name.toLowerCase();
+    
+    const icon = icons[Math.floor(Math.random() * icons.length)];
+    
+    nameDiv.innerHTML = `
+        <span class="wall-name-icon">${icon}</span>
+        <span class="wall-name-text">${name}</span>
+    `;
+    
+    return nameDiv;
+}
+
+function createTickerElement(name, icons) {
+    const tickerDiv = document.createElement('div');
+    tickerDiv.className = 'ticker-name';
+    tickerDiv.dataset.name = name.toLowerCase();
+    
+    const icon = icons[Math.floor(Math.random() * icons.length)];
+    
+    tickerDiv.innerHTML = `
+        <span>${icon}</span>
+        <span>${name}</span>
+    `;
+    
+    return tickerDiv;
+}
+
+function handleSearch(e) {
+    const searchTerm = e.target.value.toLowerCase().trim();
+    const searchWelcome = document.getElementById('searchWelcome');
+    const allNames = document.querySelectorAll('.wall-name, .ticker-name');
+    
+    // Remove previous highlights
+    allNames.forEach(name => {
+        name.classList.remove('highlighted');
+    });
+    
+    // Hide welcome message
+    searchWelcome.classList.remove('visible');
+    
+    if (searchTerm === '') return;
+    
+    // Find matching name
+    const matchedName = Array.from(allNames).find(name => 
+        name.dataset.name === searchTerm
+    );
+    
+    if (matchedName) {
+        // Highlight the matched name
+        matchedName.classList.add('highlighted');
+        
+        // Show welcome message
+        const displayName = matchedName.querySelector('.wall-name-text, span:last-child').textContent;
+        searchWelcome.textContent = `❤️ Welcome Back, ${displayName} ❤️`;
+        searchWelcome.classList.add('visible');
+        
+        // Auto-scroll to the name (for desktop columns)
+        if (matchedName.classList.contains('wall-name')) {
+            const wallContent = matchedName.parentElement;
+            const nameRect = matchedName.getBoundingClientRect();
+            const containerRect = wallContent.parentElement.getBoundingClientRect();
+            
+            // Calculate position to center the name
+            const scrollPosition = matchedName.offsetTop - (containerRect.height / 2) + (nameRect.height / 2);
+            
+            // Smooth scroll to the name
+            wallContent.style.animation = 'none';
+            wallContent.style.transform = `translateY(-${scrollPosition}px)`;
+        }
+    }
+}
+
+function initCenterHighlight() {
+    const wallContentLeft = document.getElementById('wallContentLeft');
+    const wallContentRight = document.getElementById('wallContentRight');
+    
+    // Use IntersectionObserver to detect when names reach center
+    const observerOptions = {
+        root: null,
+        rootMargin: '-45% 0px -45% 0px', // Center 10% of viewport
+        threshold: 0
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const nameElement = entry.target;
+                
+                // Add highlight effect
+                nameElement.classList.add('highlighted');
+                
+                // Remove highlight after 2 seconds
+                setTimeout(() => {
+                    nameElement.classList.remove('highlighted');
+                }, 2000);
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all name elements
+    document.querySelectorAll('.wall-name').forEach(name => {
+        observer.observe(name);
+    });
+}
+
+function initSparkleEffect() {
+    // Create sparkle effect on random names every few seconds
+    setInterval(() => {
+        const allNames = document.querySelectorAll('.wall-name');
+        if (allNames.length === 0) return;
+        
+        // Select random name
+        const randomIndex = Math.floor(Math.random() * allNames.length);
+        const randomName = allNames[randomIndex];
+        
+        // Create sparkle effect
+        createSparkles(randomName);
+    }, 3000);
+}
+
+function createSparkles(nameElement) {
+    const sparkleContainer = document.createElement('div');
+    sparkleContainer.className = 'wall-sparkle';
+    
+    const nameRect = nameElement.getBoundingClientRect();
+    sparkleContainer.style.left = nameRect.left + 'px';
+    sparkleContainer.style.top = nameRect.top + 'px';
+    sparkleContainer.style.width = nameRect.width + 'px';
+    sparkleContainer.style.height = nameRect.height + 'px';
+    
+    // Create stars
+    for (let i = 0; i < 5; i++) {
+        const star = document.createElement('div');
+        star.className = 'sparkle-star';
+        star.textContent = '✨';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 0.5 + 's';
+        sparkleContainer.appendChild(star);
+    }
+    
+    // Create hearts
+    for (let i = 0; i < 3; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'sparkle-heart';
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 0.5 + 's';
+        sparkleContainer.appendChild(heart);
+    }
+    
+    document.body.appendChild(sparkleContainer);
+    
+    // Remove sparkle container after animation
+    setTimeout(() => {
+        sparkleContainer.remove();
+    }, 2000);
+}
+
+// Initialize Wall of Legends when DOM is loaded
+if (typeof seniorNames !== 'undefined') {
+    initWallOfLegends();
+} else {
+    // Wait for seniors.js to load
+    window.addEventListener('load', () => {
+        if (typeof seniorNames !== 'undefined') {
+            initWallOfLegends();
+        }
+    });
+}
 
 // ===== LAZY LOADING FOR IMAGES =====
 const lazyImages = document.querySelectorAll('img[data-src]');
